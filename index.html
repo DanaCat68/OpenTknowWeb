@@ -24,6 +24,82 @@
             align-items: center;
         }
 
+        /* 顶部广告条 — 无边框、无表情 */
+        .ad-banner {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 28px;
+            background-color: #161b22;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+            color: #c9d1d9;
+            transition: background-color 0.2s;
+        }
+
+        .ad-banner:hover {
+            background-color: #21262d;
+        }
+
+        .ad-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            gap: 12px;
+        }
+
+        .ad-text {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #c9d1d9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ad-text .highlight {
+            color: #f0f6fc;
+            font-weight: 600;
+        }
+
+        .ad-text .note {
+            color: #8b949e;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .ad-cta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #58a6ff;
+            font-weight: 500;
+            font-size: 14px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .ad-cta svg {
+            fill: currentColor;
+            width: 14px;
+            height: 14px;
+        }
+
+        /* 响应式：小屏幕时广告条堆叠或缩小 */
+        @media (max-width: 600px) {
+            .ad-content {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 16px;
+            }
+            .ad-cta {
+                align-self: flex-start;
+            }
+        }
+
         /* 顶部标题栏 */
         .header {
             width: 100%;
@@ -225,6 +301,22 @@
     </style>
 </head>
 <body>
+
+    <!-- ===== 广告条 — 无边框、无表情，注明游戏并非我们制作 ===== -->
+    <a href="https://danacat68.github.io/tegree-wiki/" class="ad-banner" target="_blank" rel="noopener noreferrer">
+        <div class="ad-content">
+            <div class="ad-text">
+                <span class="highlight">看看我们的Roblox游戏</span>
+                <span>而不是留在这个糟糕的页面</span>
+                <span class="note">（这个页面里游戏并不是我们做的）</span>
+            </div>
+            <div class="ad-cta">
+                <span>去看看</span>
+                <svg viewBox="0 0 16 16" width="14" height="14"><path fill-rule="evenodd" d="M4.22 4.22a.75.75 0 011.06 0L10 8.94l-4.72 4.72a.75.75 0 11-1.06-1.06L8.44 8.94 4.22 4.72a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+        </div>
+    </a>
+    <!-- ===== 广告条结束 ===== -->
 
     <!-- 顶部标题栏 -->
     <div class="header">
