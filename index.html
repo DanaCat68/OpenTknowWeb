@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenTknow · Download</title>
+    <style>
+        /* 基础重置与深色背景 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 顶部标题栏 */
+        .header {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f0f6fc;
+            letter-spacing: -0.5px;
+        }
+
+        .header .author {
+            font-size: 14px;
+            color: #8b949e;
+            font-weight: 400;
+        }
+
+        /* 卡片容器 */
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 24px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 版本信息 */
+        .release-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .release-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #f0f6fc;
+        }
+
+        .release-tag {
+            background-color: #1f6feb;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .release-desc {
+            color: #8b949e;
+            font-size: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        /* 下载按钮组 */
+        .download-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        /* 按钮通用样式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            flex: 1;
+        }
+
+        /* 主下载按钮 */
+        .btn-primary {
+            background-color: #238636;
+            border-color: #2ea043;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #2ea043;
+            border-color: #3fb950;
+        }
+
+        .btn-primary svg {
+            fill: currentColor;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* 禁用状态 */
+        .btn-disabled {
+            background-color: #161b22;
+            border-color: #30363d;
+            color: #484f58;
+            cursor: not-allowed;
+        }
+
+        /* 全宽查看按钮 */
+        .btn-view-release {
+            background-color: transparent;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-view-release:hover {
+            background-color: #21262d;
+        }
+
+        /* 折叠面板按钮 */
+        .btn-expand {
+            background-color: transparent;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            width: 100%;
+            text-align: left;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .btn-expand:hover {
+            background-color: #21262d;
+        }
+
+        /* 感谢下载消息 - 隐藏状态，点击后显示 */
+        .thank-you-message {
+            display: none; /* 默认隐藏 */
+            margin-top: 16px;
+            padding: 12px 16px;
+            background-color: #1c2d3f;
+            border: 1px solid #2ea043;
+            border-radius: 6px;
+            color: #7ee787;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* 显示状态 */
+        .thank-you-message.show {
+            display: block;
+        }
+
+        /* 淡入动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+            .download-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部标题栏 -->
+    <div class="header">
+        <h1>OpenTknow</h1>
+        <span class="author">By DanaCat68</span>
+    </div>
+
+    <!-- 主卡片 -->
+    <div class="card">
+        <!-- 版本信息 -->
+        <div class="release-header">
+            <span class="release-title">v0.1</span>
+            <span class="release-tag">Alpha-1</span>
+        </div>
+        <p class="release-desc">Initial test version · Roblox place file (OpenTknow0.1.rbxl)</p>
+
+        <!-- 下载区域 -->
+        <div class="download-group">
+            <!-- 
+                下载链接
+                请确保同目录下存在名为 "OpenTknow0.1.rbxl" 的文件。
+            -->
+            <a href="./OpenTknow0.1.rbxl" class="btn btn-primary" id="downloadBtn" download="OpenTknow0.1.rbxl">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M7.47 10.78a.75.75 0 001.06 0l3.75-3.75a.75.75 0 00-1.06-1.06L8.75 8.44V1.75a.75.75 0 00-1.5 0v6.69L4.78 5.97a.75.75 0 00-1.06 1.06l3.75 3.75zM3.75 13a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5z"></path></svg>
+                Download OpenTknow0.1
+            </a>
+            <!-- 占位按钮，视觉呼应，可以删掉 -->
+            <a href="#" class="btn btn-disabled" style="pointer-events: none;">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm8-3.5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 018 4.5zm0 6.5a1 1 0 100 2 1 1 0 000-2z"></path></svg>
+                Backup (N/A)
+            </a>
+        </div>
+
+        <!-- 查看详情占位按钮 -->
+        <a href="#" class="btn-view-release" onclick="return false;">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path fill-rule="evenodd" d="M8 2.5c-3.5 0-6.5 2-8 5.5 1.5 3.5 4.5 5.5 8 5.5s6.5-2 8-5.5c-1.5-3.5-4.5-5.5-8-5.5zM8 11a3 3 0 110-6 3 3 0 010 6z"></path></svg>
+            View Release Notes
+        </a>
+
+        <!-- 折叠校验和按钮 -->
+        <button class="btn-expand" onclick="alert('SHA-256: Not available (demo)')">
+            <svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+            SHA-256
+        </button>
+
+        <!-- 感谢下载消息 (全英文) -->
+        <div id="thankYouMessage" class="thank-you-message">
+            ✅ Thank you for downloading! Your file is on its way.
+        </div>
+    </div>
+
+    <!-- 点击下载后显示感谢消息的脚本 -->
+    <script>
+        (function() {
+            const downloadBtn = document.getElementById('downloadBtn');
+            const thankYouMsg = document.getElementById('thankYouMessage');
+
+            // 点击下载按钮时，显示感谢信息
+            downloadBtn.addEventListener('click', function(e) {
+                // 不阻止默认下载行为，下载会正常进行
+                // 显示感谢消息
+                thankYouMsg.classList.add('show');
+                
+                // 可选：5秒后自动隐藏消息，或者你可以去掉这行让消息一直显示
+                // setTimeout(() => {
+                //     thankYouMsg.classList.remove('show');
+                // }, 5000);
+            });
+        })();
+    </script>
+
+</body>
+</html>
