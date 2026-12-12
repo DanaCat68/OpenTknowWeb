@@ -88,7 +88,6 @@
             height: 14px;
         }
 
-        /* 响应式：小屏幕时广告条堆叠或缩小 */
         @media (max-width: 600px) {
             .ad-content {
                 flex-direction: column;
@@ -123,7 +122,7 @@
             font-weight: 400;
         }
 
-        /* 卡片容器 */
+        /* 卡片容器 — 通用卡片样式 */
         .card {
             background-color: #161b22;
             border: 1px solid #30363d;
@@ -132,6 +131,11 @@
             width: 100%;
             max-width: 800px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;   /* 卡片之间间隔 */
+        }
+
+        .card:last-of-type {
+            margin-bottom: 0;
         }
 
         /* 版本信息 */
@@ -324,7 +328,7 @@
         <span class="author">By DanaCat68</span>
     </div>
 
-    <!-- 主卡片 -->
+    <!-- ===== 卡片 1 : v0.1 ===== -->
     <div class="card">
         <!-- 版本信息 -->
         <div class="release-header">
@@ -335,56 +339,90 @@
 
         <!-- 下载区域 -->
         <div class="download-group">
-            <!-- 
-                下载链接
-                请确保同目录下存在名为 "OpenTknow0.1.rbxl" 的文件。
-            -->
-            <a href="./OpenTknow0.1.rbxl" class="btn btn-primary" id="downloadBtn" download="OpenTknow0.1.rbxl">
+            <a href="./OpenTknow0.1.rbxl" class="btn btn-primary" id="downloadBtnV01" download="OpenTknow0.1.rbxl">
                 <svg viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M7.47 10.78a.75.75 0 001.06 0l3.75-3.75a.75.75 0 00-1.06-1.06L8.75 8.44V1.75a.75.75 0 00-1.5 0v6.69L4.78 5.97a.75.75 0 00-1.06 1.06l3.75 3.75zM3.75 13a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5z"></path></svg>
                 Download OpenTknow0.1
             </a>
-            <!-- 占位按钮，视觉呼应，可以删掉 -->
             <a href="#" class="btn btn-disabled" style="pointer-events: none;">
                 <svg viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm8-3.5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 018 4.5zm0 6.5a1 1 0 100 2 1 1 0 000-2z"></path></svg>
                 Backup (N/A)
             </a>
         </div>
 
-        <!-- 查看详情占位按钮 -->
         <a href="#" class="btn-view-release" onclick="return false;">
             <svg viewBox="0 0 16 16" width="14" height="14"><path fill-rule="evenodd" d="M8 2.5c-3.5 0-6.5 2-8 5.5 1.5 3.5 4.5 5.5 8 5.5s6.5-2 8-5.5c-1.5-3.5-4.5-5.5-8-5.5zM8 11a3 3 0 110-6 3 3 0 010 6z"></path></svg>
             View Release Notes
         </a>
 
-        <!-- 折叠校验和按钮 -->
         <button class="btn-expand" onclick="alert('SHA-256: Not available (demo)')">
             <svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" fill="none" stroke-width="2"/></svg>
             SHA-256
         </button>
 
-        <!-- 感谢下载消息 (全英文) -->
-        <div id="thankYouMessage" class="thank-you-message">
+        <!-- 感谢下载消息 (v0.1) -->
+        <div id="thankYouMessageV01" class="thank-you-message">
             ✅ Thank you for downloading! Your file is on its way.
         </div>
     </div>
 
-    <!-- 点击下载后显示感谢消息的脚本 -->
+    <!-- ===== 卡片 2 : v0.1.5 ===== -->
+    <div class="card">
+        <!-- 版本信息 -->
+        <div class="release-header">
+            <span class="release-title">v0.1.5</span>
+            <span class="release-tag">Alpha-1.5</span>
+        </div>
+        <p class="release-desc">Bugfix &amp; polish · Roblox place file (OpenTknow0.1.5.rbxl)</p>
+
+        <!-- 下载区域 -->
+        <div class="download-group">
+            <!-- 关键修改：href 和 download 属性指向 OpenTknow0.1.5.rbxl -->
+            <a href="./OpenTknow0.1.5.rbxl" class="btn btn-primary" id="downloadBtnV015" download="OpenTknow0.1.5.rbxl">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M7.47 10.78a.75.75 0 001.06 0l3.75-3.75a.75.75 0 00-1.06-1.06L8.75 8.44V1.75a.75.75 0 00-1.5 0v6.69L4.78 5.97a.75.75 0 00-1.06 1.06l3.75 3.75zM3.75 13a.75.75 0 000 1.5h8.5a.75.75 0 000-1.5h-8.5z"></path></svg>
+                Download OpenTknow0.1.5
+            </a>
+            <a href="#" class="btn btn-disabled" style="pointer-events: none;">
+                <svg viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm8-3.5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 018 4.5zm0 6.5a1 1 0 100 2 1 1 0 000-2z"></path></svg>
+                Backup (N/A)
+            </a>
+        </div>
+
+        <a href="#" class="btn-view-release" onclick="return false;">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path fill-rule="evenodd" d="M8 2.5c-3.5 0-6.5 2-8 5.5 1.5 3.5 4.5 5.5 8 5.5s6.5-2 8-5.5c-1.5-3.5-4.5-5.5-8-5.5zM8 11a3 3 0 110-6 3 3 0 010 6z"></path></svg>
+            View Release Notes
+        </a>
+
+        <button class="btn-expand" onclick="alert('SHA-256: Not available (demo)')">
+            <svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+            SHA-256
+        </button>
+
+        <!-- 感谢下载消息 (v0.1.5) -->
+        <div id="thankYouMessageV015" class="thank-you-message">
+            ✅ Thank you for downloading v0.1.5! Your file is on its way.
+        </div>
+    </div>
+
+    <!-- 脚本：为每个下载按钮绑定显示感谢消息的事件 -->
     <script>
         (function() {
-            const downloadBtn = document.getElementById('downloadBtn');
-            const thankYouMsg = document.getElementById('thankYouMessage');
+            // 处理 v0.1 下载按钮
+            const downloadBtnV01 = document.getElementById('downloadBtnV01');
+            const thankYouV01 = document.getElementById('thankYouMessageV01');
+            if (downloadBtnV01 && thankYouV01) {
+                downloadBtnV01.addEventListener('click', function(e) {
+                    thankYouV01.classList.add('show');
+                });
+            }
 
-            // 点击下载按钮时，显示感谢信息
-            downloadBtn.addEventListener('click', function(e) {
-                // 不阻止默认下载行为，下载会正常进行
-                // 显示感谢消息
-                thankYouMsg.classList.add('show');
-                
-                // 可选：5秒后自动隐藏消息，或者你可以去掉这行让消息一直显示
-                // setTimeout(() => {
-                //     thankYouMsg.classList.remove('show');
-                // }, 5000);
-            });
+            // 处理 v0.1.5 下载按钮
+            const downloadBtnV015 = document.getElementById('downloadBtnV015');
+            const thankYouV015 = document.getElementById('thankYouMessageV015');
+            if (downloadBtnV015 && thankYouV015) {
+                downloadBtnV015.addEventListener('click', function(e) {
+                    thankYouV015.classList.add('show');
+                });
+            }
         })();
     </script>
 
